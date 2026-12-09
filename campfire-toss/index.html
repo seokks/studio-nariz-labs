@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a09">
+<title>Campfire Toss: Photo Cleaner</title>
+<meta name="description" content="Toss photos into a campfire and stay for the crackle. Originals go to the trash.">
+<meta property="og:title" content="Campfire Toss: Photo Cleaner">
+<meta property="og:description" content="Toss photos into a campfire and stay for the crackle. Originals go to the trash.">
+<meta property="og:image" content="https://labs.studionariz.com/campfire-toss/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labs.studionariz.com/campfire-toss/">
+<link rel="canonical" href="https://labs.studionariz.com/campfire-toss/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0c0a09;--panel:#1c1814;--line:#ffffff1a;--ink:#fff7ec;--ink-2:#e9dccb;--ink-3:#b7a996;--ember:#ffb15a;--main:#f2b06f;--on-main:#24180d;
+--font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--main)}
+.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+@supports(height:100svh){.hero{min-height:max(620px,100svh)}}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#000a 0,#0000 18%,#0000 40%,#0c0a09d9 72%,#0c0a09 100%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top)) 20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap;min-width:0}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{position:relative;flex:none}
+.lang select{appearance:none;-webkit-appearance:none;font:600 14px var(--font);color:var(--ink);background:#0f0d0bb8;border:1px solid var(--line);border-radius:999px;padding:10px 32px 10px 12px;min-height:44px;max-width:150px;text-overflow:ellipsis;cursor:pointer}
+.lang::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.lang select:focus-visible,.cta:focus-visible,.shots:focus-visible,footer a:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.copy{margin-top:auto;padding:0 24px max(36px,env(safe-area-inset-bottom));max-width:620px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(42px,11vw,72px);line-height:1.1;font-weight:900;letter-spacing:-.03em}
+h1 em,.shots-label em{font-style:normal;color:var(--ember)}
+h1 span{display:block}
+.lead{margin:0;font-size:clamp(17px,4.4vw,20px);line-height:1.55;color:var(--ink-2)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--main);color:var(--on-main);font-weight:800;font-size:17px;text-decoration:none;margin-top:6px;transition:transform .12s ease-out,background .12s}
+.cta:active{transform:scale(.98)}.cta:hover{background:#ffcf9a}
+.cta svg{width:22px;height:22px;flex:none}
+.note{margin:0;font-size:13px;color:var(--ink-3);text-align:center}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shots .shot{flex:none;width:min(62vw,270px);aspect-ratio:9/16;border-radius:18px;scroll-snap-align:center;background-color:var(--panel);background-repeat:no-repeat;background-size:800% 100%;box-shadow:0 0 0 1px var(--line)}
+.trust{list-style:none;margin:0 auto;padding:8px 24px 8px;max-width:960px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.trust li{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.45}
+.trust svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--ember);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.end{max-width:620px;margin:0 auto;padding:44px 24px 24px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+footer{max-width:960px;margin:0 auto;padding:20px 24px max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--ink-2);text-decoration:none;padding:8px 0}
+footer span{padding:8px 0;margin-left:auto}
+@media (min-width:900px){
+ .copy{padding:0 56px 64px;max-width:680px}
+ .shots{justify-content:safe center;padding:24px 56px 40px}
+ .end{flex-direction:row;justify-content:center}.end .cta{min-width:320px}
+}
+@media (prefers-reduced-motion:reduce){.hero video{display:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+<img class="poster" id="poster" src="hero-p.jpg" alt="" aria-hidden="true">
+<video id="heroVideo" muted playsinline loop preload="metadata" aria-hidden="true" poster="hero-p.jpg"></video>
+<header>
+<a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32"><span translate="no">Campfire Toss</span></a>
+<label class="lang"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" data-t="langLabel">Language</span>
+<select id="lang">
+<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh">繁體中文</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option>
+</select></label>
+</header>
+<div class="copy">
+<h1 id="h1"><span><em>Tidy your gallery</em></span><span>by the fire</span></h1>
+<p class="lead" data-t="lead">Clear your gallery by a cozy campfire. Toss a photo in and watch it burn.</p>
+<a class="cta" id="cta1" href="https://play.google.com/store/apps/details?id=kr.janbul.app.immersive&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.3v16.2c0 .6.1 1 .4 1.3l.1.1L13.4 12v-.2L4.3 2.5l-.1.1Z"/><path fill="currentColor" opacity=".8" d="m16.4 15-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0Z"/><path fill="currentColor" opacity=".65" d="M16.5 15 13.4 12l-9.2 9.4c.3.4.9.4 1.6 0l10.7-6.4"/><path fill="currentColor" opacity=".9" d="M16.5 8.9 5.8 2.6c-.7-.4-1.3-.3-1.6.1l9.2 9.3 3.1-3.1Z"/></svg><span data-t="cta">Get it on Google Play</span></a>
+<p class="note" data-t="note">Android · Your photos never leave your phone</p>
+</div>
+</section>
+<div class="shots" id="shots" tabindex="0" role="region" aria-label="Screenshots"></div>
+<ul class="trust">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span data-t="t1">Your photos never leave your phone</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="t2">Changed your mind? Restore from the trash</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3 2.5 3.5 3.5 4.5A5 5 0 0 1 17 10a5 5 0 1 1-10 0c0-.3 0-.6.1-.9a2 2 0 1 0 3.3-2C8 4.5 11 2 12 2Z"/><path d="M8 21h8"/></svg><span data-t="t3">Free to start · Plus is a one-time purchase</span></li>
+</ul>
+<div class="end"><a class="cta" id="cta2" href="https://play.google.com/store/apps/details?id=kr.janbul.app.immersive&amp;referrer=utm_source%3Dsite%26utm_medium%3Dfooter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.3v16.2c0 .6.1 1 .4 1.3l.1.1L13.4 12v-.2L4.3 2.5l-.1.1Z"/><path fill="currentColor" opacity=".8" d="m16.4 15-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0Z"/><path fill="currentColor" opacity=".65" d="M16.5 15 13.4 12l-9.2 9.4c.3.4.9.4 1.6 0l10.7-6.4"/><path fill="currentColor" opacity=".9" d="M16.5 8.9 5.8 2.6c-.7-.4-1.3-.3-1.6.1l9.2 9.3 3.1-3.1Z"/></svg><span data-t="cta">Get it on Google Play</span></a></div>
+<footer><a id="privacy" href="privacy-en.html" data-t="privacy">Privacy Policy</a><a href="mailto:contact@studionariz.com?subject=Campfire%20Toss" data-t="contact">Contact</a><span>Studio Nariz · <a href="https://labs.studionariz.com/">labs.studionariz.com</a></span></footer>
+<script>
+(()=>{'use strict';
+const T={"ko":{"code":"ko-KR","title":"캠프파이어 토스: 불멍 사진 정리","caps":["지울 사진을\n{불에 던져요}","{위로 밀면}\n불 속으로 날아가요","사진 끝부터\n{말려 들어가요}","원본은 휴지통에\n{30일 동안} 남아요","{보내지 못한 말}은\n적어서 태워요","{랜턴 켜 두고}\n불멍해요","{계절을 고르면}\n캠핑장이 바뀌어요","장작 소리 들으며\n{그대로 잠들어요}"],"lead":"지울 사진을 모닥불에 던지고, 장작 소리 들으며 불멍해요. 원본은 휴대폰 휴지통으로 가요.","cta":"Google Play에서 받기","note":"Android 11 이상","t1":"사진은 휴대폰 밖으로 나가지 않아요","t2":"휴지통에서 30일 동안 되살릴 수 있어요","t3":"무료로 시작 · Plus는 한 번 구매","privacy":"개인정보처리방침","contact":"문의","langLabel":"언어","shotsLabel":"스크린숏"},"en":{"code":"en-US","title":"Campfire Toss: Photo Cleaner","caps":["Toss the photos\n{into the fire}","{Swipe up}\nto throw it in","The edges\n{curl and blacken}","Originals stay in\n{the trash for 30 days}","{Write the unsent text,}\nthen burn it","Light the lantern,\n{watch the fire}","{Pick a season,}\nthe camp changes","Fall asleep\n{to the crackle}"],"lead":"Toss photos into a campfire and stay for the crackle. Originals go to the trash.","cta":"Get it on Google Play","note":"Android 11 or later","t1":"Your photos never leave your phone","t2":"Restore from the trash for 30 days","t3":"Free to start · Plus is a one-time purchase","privacy":"Privacy Policy","contact":"Contact","langLabel":"Language","shotsLabel":"Screenshots"},"ja":{"code":"ja-JP","title":"Campfire Toss: 焚き火で写真整理","caps":["消したい写真を\n{火にくべる}","{上にスワイプ}で\n炎の中へ","写真のふちから\n{めくれて燃える}","元の写真は\n{ゴミ箱に30日間}","{送れなかった言葉}は\n書いて燃やす","{ランタンを灯して}\n焚き火をながめる","{季節を選ぶと}\nキャンプ場が変わる","薪の音を聞きながら\n{そのまま眠る}"],"lead":"消したい写真を焚き火にくべて、薪の音を聞きながらぼんやり。元の写真はゴミ箱へ。","cta":"Google Play で手に入れよう","note":"Android 11 以降","t1":"写真はスマホの外に出ません","t2":"ゴミ箱から30日間戻せます","t3":"無料ではじめられる・Plusは買い切り","privacy":"プライバシーポリシー","contact":"お問い合わせ","langLabel":"言語","shotsLabel":"スクリーンショット"},"zh":{"code":"zh-TW","title":"Campfire Toss: 營火照片整理","caps":["想刪的照片\n{丟進火裡}","{往上滑}\n照片飛進火中","照片從邊緣\n{捲起燒盡}","原檔在垃圾桶\n{保留30天}","{沒說出口的話}\n寫下來燒掉","{點亮提燈}\n靜靜看火","{選一個季節}\n營地跟著變","聽著柴火聲\n{安心入睡}"],"lead":"把想刪的照片丟進營火，聽著柴火聲放空。原檔會移到手機垃圾桶。","cta":"在 Google Play 下載","note":"Android 11 以上","t1":"照片不會離開你的手機","t2":"30 天內可從垃圾桶還原","t3":"免費開始・Plus 一次購買","privacy":"隱私權政策","contact":"聯絡我們","langLabel":"語言","shotsLabel":"螢幕截圖"},"es":{"code":"es-419","title":"Campfire Toss: limpiar fotos","caps":["Lanza tus fotos\n{al fuego}","{Desliza hacia arriba}\ny cae en la fogata","Los bordes\n{se curvan y arden}","El original queda\n{30 días en la papelera}","{Lo que no dijiste,}\nescríbelo y quémalo","{Enciende el farol}\ny mira el fuego","{Cuatro estaciones}\nen la misma fogata","Duérmete\n{con el crepitar}"],"lead":"Lanza fotos a una fogata y escucha el crepitar. El original va a la papelera.","cta":"Disponible en Google Play","note":"Android 11 o posterior","t1":"Tus fotos nunca salen de tu teléfono","t2":"Recupéralas de la papelera durante 30 días","t3":"Gratis para empezar · Plus es un pago único","privacy":"Política de privacidad","contact":"Contacto","langLabel":"Idioma","shotsLabel":"Capturas de pantalla"},"pt":{"code":"pt-BR","title":"Campfire Toss: limpar fotos","caps":["Jogue as fotos\n{no fogo}","{Deslize para cima}\ne ela cai na fogueira","As bordas\n{se curvam e queimam}","O original fica\n{30 dias na lixeira}","{O que você não disse,}\nescreva e queime","{Acenda a lanterna}\ne olhe o fogo","{Escolha a estação,}\no acampamento muda","Durma ouvindo\n{a lenha estalar}"],"lead":"Jogue fotos numa fogueira e ouça a lenha estalar. O original vai para a lixeira.","cta":"Disponível no Google Play","note":"Android 11 ou superior","t1":"Suas fotos nunca saem do celular","t2":"Restaure da lixeira por 30 dias","t3":"Grátis para começar · Plus é compra única","privacy":"Política de privacidade","contact":"Contato","langLabel":"Idioma","shotsLabel":"Capturas de tela"},"de":{"code":"de-DE","title":"Campfire Toss: Fotos aufräumen","caps":["Wirf deine Fotos\n{ins Feuer}","{Nach oben wischen}\nund ab ins Feuer","Die Ränder\n{rollen sich ein}","Das Original bleibt\n{30 Tage im Papierkorb}","Schreib es auf,\n{verbrenn es}","Laterne an,\n{ins Feuer schauen}","{Vier Jahreszeiten}\nam selben Feuer","Einschlafen\n{beim Knistern}"],"lead":"Wirf Fotos ins Lagerfeuer und hör es knistern. Originale landen im Papierkorb.","cta":"Jetzt bei Google Play","note":"Android 11 oder neuer","t1":"Deine Fotos verlassen nie dein Handy","t2":"30 Tage aus dem Papierkorb wiederherstellbar","t3":"Kostenlos starten · Plus ist ein Einmalkauf","privacy":"Datenschutzerklärung","contact":"Kontakt","langLabel":"Sprache","shotsLabel":"Screenshots"},"fr":{"code":"fr-FR","title":"Campfire Toss : tri des photos","caps":["Jetez vos photos\n{au feu}","{Glissez vers le haut}\net elle file au feu","Les bords\n{se recourbent}","L’original reste\n{30 jours en corbeille}","Écrivez-le,\n{brûlez-le}","Allumez la lanterne\n{et regardez le feu}","{Choisissez la saison},\nle camp change","{Endormez-vous}\nau son du feu"],"lead":"Jetez vos photos au feu et écoutez-le crépiter. L’original va à la corbeille.","cta":"Disponible sur Google Play","note":"Android 11 ou version ultérieure","t1":"Vos photos ne quittent jamais votre téléphone","t2":"Restaurez depuis la corbeille pendant 30 jours","t3":"Gratuit pour commencer · Plus en achat unique","privacy":"Politique de confidentialité","contact":"Contact","langLabel":"Langue","shotsLabel":"Captures d’écran"},"id":{"code":"id","title":"Campfire Toss: Bersihkan Foto","caps":["Lempar foto\n{ke api unggun}","{Geser ke atas}\nfoto masuk ke api","Tepinya\n{menggulung}","Aslinya tetap\n{30 hari di Sampah}","{Yang tak terucap}\ntulis lalu bakar","Nyalakan lentera,\n{pandangi api}","{Pilih musim}\nkemah ikut berubah","Tidur ditemani\n{suara kayu terbakar}"],"lead":"Lempar foto ke api unggun, dengarkan kayu berderak. Aslinya masuk ke Sampah.","cta":"Dapatkan di Google Play","note":"Android 11 atau lebih baru","t1":"Fotomu tidak pernah keluar dari ponsel","t2":"Pulihkan dari Sampah selama 30 hari","t3":"Gratis untuk mulai · Plus sekali beli","privacy":"Kebijakan Privasi","contact":"Kontak","langLabel":"Bahasa","shotsLabel":"Tangkapan layar"}};
+const LANGS=['en','ko','ja','zh','es','pt','de','fr','id'];
+const pick=tag=>{tag=String(tag||'').toLowerCase();if(tag.startsWith('zh'))return 'zh';if(tag==='in'||tag.startsWith('in-'))return 'id';const b=tag.split('-')[0];return LANGS.includes(b)?b:null;};
+const q=new URLSearchParams(location.search).get('lang');
+let lang=pick(q);if(!lang)for(const l of navigator.languages||[navigator.language]){lang=pick(l);if(lang)break;}lang=lang||'en';
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=c=>c.split('\n').map(l=>'<span>'+esc(l).replace(/\{/g,'<em>').replace(/\}/g,'</em>')+'</span>').join('');
+function apply(l){const t=T[l]||T.en;lang=l;document.documentElement.lang=t.code;document.title=t.title;
+ $('#h1').innerHTML=rich(t.caps[0]);
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v;});
+ $('#privacy').href=l==='ko'?'privacy.html':'privacy-en.html';$('#lang').value=l;
+ $('#shots').setAttribute('aria-label',t.shotsLabel);
+ $('#shots').innerHTML=t.caps.map((c,i)=>`<div class="shot" role="img" aria-label="${esc(c.replace(/[{}]/g,'').replace(/\n/g,' '))}" style="background-image:url('s-${l}.webp');background-position:${(i/7*100).toFixed(4)}% 0"></div>`).join('');
+}
+$('#lang').addEventListener('change',e=>{apply(e.target.value);try{const u=new URL(location.href);u.searchParams.set('lang',e.target.value);history.replaceState(null,'',u);}catch(_){}});
+apply(lang);
+// hero loop: portrait on narrow screens, landscape on wide ones; still image when motion is reduced or data saver is on
+const v=$('#heroVideo'),wide=matchMedia('(min-aspect-ratio: 1/1)'),still=matchMedia('(prefers-reduced-motion: reduce)');
+function src(){const w=wide.matches;$('#poster').src=w?'hero-l.jpg':'hero-p.jpg';v.poster=$('#poster').src;
+ if(still.matches||navigator.connection?.saveData){v.removeAttribute('src');v.load();return;}
+ const s=w?'hero-l.mp4':'hero-p.mp4';if(!v.src.endsWith(s)){v.src=s;v.play().catch(()=>{});}}
+wide.addEventListener?.('change',src);src();
+})();
+</script>
+</body>
+</html>
