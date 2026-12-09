@@ -108,6 +108,12 @@ function src(){const w=wide.matches;$('#poster').src=w?'hero-l.jpg':'hero-p.jpg'
  if(still.matches||navigator.connection?.saveData){v.removeAttribute('src');v.load();return;}
  const s=w?'hero-l.mp4':'hero-p.mp4';if(!v.src.endsWith(s)){v.src=s;v.play().catch(()=>{});}}
 wide.addEventListener?.('change',src);src();
+// carry an incoming utm_* (from a social post) into the Play referrer so installs stay attributed; values limited to a-z 0-9 -
+(()=>{const q=new URLSearchParams(location.search),ok=v=>/^[a-z0-9-]{1,40}$/.test(v||'');if(!ok(q.get('utm_source')))return;
+ document.querySelectorAll('a.cta').forEach(a=>{try{const u=new URL(a.href),r=new URLSearchParams(u.searchParams.get('referrer')||''),place=r.get('utm_medium')||'site',p=new URLSearchParams();
+  p.set('utm_source',q.get('utm_source'));p.set('utm_medium',ok(q.get('utm_medium'))?q.get('utm_medium'):'social');
+  if(ok(q.get('utm_campaign')))p.set('utm_campaign',q.get('utm_campaign'));p.set('utm_content',(ok(q.get('utm_content'))?q.get('utm_content')+'-':'')+'site-'+place);
+  u.searchParams.set('referrer',p.toString());a.href=u.toString();}catch(_){}});})();
 })();
 </script>
 </body>
