@@ -4,16 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1338">
-<title>Soft Minute: 직접 만지는 ASMR</title>
+<title>Soft Minute: 직접 만지는 힐링 ASMR</title>
 <meta name="description" content="케이크는 서걱, 키캡은 찰칵, 젤리는 찰랑. 사물 열여섯 가지를 손끝으로 자르고 누르고 두드리는 안드로이드 앱이에요.">
-<meta property="og:title" content="Soft Minute: 직접 만지는 ASMR">
+<meta property="og:title" content="Soft Minute: 직접 만지는 힐링 ASMR">
 <meta property="og:description" content="케이크는 서걱, 키캡은 찰칵, 젤리는 찰랑. 손끝으로 자르고 누르고 두드려요.">
 <meta property="og:image" content="https://labs.studionariz.com/soft-minute/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labs.studionariz.com/soft-minute/">
 <link rel="canonical" href="https://labs.studionariz.com/soft-minute/">
+<link rel="alternate" hreflang="ko" href="https://labs.studionariz.com/soft-minute/">
+<link rel="alternate" hreflang="en" href="https://labs.studionariz.com/soft-minute/en/">
+<link rel="alternate" hreflang="ja" href="https://labs.studionariz.com/soft-minute/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://labs.studionariz.com/soft-minute/zh-hant/">
+<link rel="alternate" hreflang="es" href="https://labs.studionariz.com/soft-minute/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://labs.studionariz.com/soft-minute/pt-br/">
+<link rel="alternate" hreflang="de" href="https://labs.studionariz.com/soft-minute/de/">
+<link rel="alternate" hreflang="fr" href="https://labs.studionariz.com/soft-minute/fr/">
+<link rel="alternate" hreflang="id" href="https://labs.studionariz.com/soft-minute/id/">
+<link rel="alternate" hreflang="x-default" href="https://labs.studionariz.com/soft-minute/en/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<script>try{const g=['ko','en','ja','zh-Hant','es','pt-BR','de','fr','id'],me=document.documentElement.lang,at={ko:'','zh-Hant':'zh-hant/','pt-BR':'pt-br/'},own=document.referrer.startsWith(location.origin+'/soft-minute/');if(own||location.search||location.hash)sessionStorage.setItem('sm-lang',1);if(me==='ko'&&!own&&!sessionStorage.getItem('sm-lang')){const l=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();let k=/^zh/.test(l)?'zh-Hant':g.find(x=>x.slice(0,2)===l.slice(0,2))||'en';if(k!=='ko')location.replace((at[k]??k+'/')+location.search)}}catch{}</script>
 <style>
 :root{color-scheme:dark;--ground:#0b1338;--panel:#141d4a;--line:#ffffff1f;--ink:#fffaf2;--ink-2:#d6dcf3;--ink-3:#a5afd6;--peach:#ffc895;--on-peach:#2a2140;
 --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif}
@@ -24,10 +35,10 @@ a{color:var(--peach)}:focus-visible{outline:3px solid var(--peach);outline-offse
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:50% 100%}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#070b2ab8 0,#070b2a5c 26%,#070b2a00 46%)}
-.hero .copy{padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 24px 0;text-align:center;display:grid;justify-items:center;gap:12px}
+.hero .copy{padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 24px 0;text-align:center;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}
 h1{margin:0;font-size:clamp(44px,12.4vw,84px);font-weight:780;letter-spacing:-.055em;line-height:1.06}
 h1 small{display:block;margin-bottom:10px;font-size:clamp(19px,5vw,24px);font-weight:650;letter-spacing:-.02em;line-height:1.2;color:var(--ink-2)}
-.lead{margin:0;max-width:19em;font-size:clamp(17px,4.5vw,21px);line-height:1.5;color:var(--ink);text-wrap:balance}
+.lead{margin:0;max-width:19em;font-size:clamp(17px,4.5vw,21px);line-height:1.5;color:var(--ink);text-wrap:balance;text-shadow:0 1px 14px #070b2ab0}
 .soon{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:#0b1338b8;border:1px solid #ffffff3d;font-size:16px;font-weight:650;color:var(--ink);text-decoration:none}
 a.soon{background:var(--peach);border-color:transparent;color:var(--on-peach);font-weight:740}
 h2{margin:0 0 8px;font-size:clamp(28px,7.4vw,40px);line-height:1.2;font-weight:760;letter-spacing:-.045em;text-wrap:balance}
@@ -48,20 +59,26 @@ h2{margin:0 0 8px;font-size:clamp(28px,7.4vw,40px);line-height:1.2;font-weight:7
 .facts div{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-weight:720}.facts dd{margin:0;color:var(--ink-2)}
 footer{border-top:1px solid var(--line);padding:22px 20px max(28px,env(safe-area-inset-bottom));font-size:15px;color:var(--ink-3)}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center}footer a{color:var(--ink-2)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:center}footer a{color:var(--ink-2)}
 footer nav a{display:inline-flex;align-items:center;min-height:44px}
 footer p{margin:10px auto 0;max-width:44em;text-align:center;font-size:13px;line-height:1.6}
 @media(min-width:820px){.hero{min-height:max(640px,100svh)}.hero .copy{text-align:left;justify-items:start;gap:18px;padding:clamp(80px,14vh,150px) clamp(40px,8vw,140px) 0}
 .hear{padding:120px 20px 0}.hear header{padding:0 0 30px}.board{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:6px;border-radius:36px;overflow:hidden}.board button:first-child{grid-column:1;grid-row:1/3;aspect-ratio:auto}
 .scenes{padding-top:120px;gap:110px}.scene{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,88px)}.scene:nth-child(even) .pic{order:2}.scene img{aspect-ratio:1/1;border-radius:36px}
 .facts div{grid-template-columns:220px 1fr;gap:20px}}
+.hero .news,.hero .soon{margin:auto auto calc(12px + env(safe-area-inset-bottom))}.news{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:min(430px,calc(100% - 24px));padding:14px;border-radius:30px;background:#0b1338db;border:1px solid #ffffff24}.news .row{display:flex;flex-wrap:wrap;gap:8px}.news input[type=email]{flex:1 1 170px;min-width:0;min-height:54px;padding:0 16px;border:1px solid #ffffff59;border-radius:27px;background:#070b2a;color:var(--ink);font:500 16px/1.2 var(--font)}.news input::placeholder{color:#a5afd6}.news input:focus{outline:3px solid var(--peach);outline-offset:1px}
+.news button{flex:1 0 auto;min-height:54px;padding:0 17px;border:0;border-radius:27px;background:var(--peach);color:var(--on-peach);font:740 16px/1.2 var(--font);letter-spacing:-.02em;cursor:pointer}.news button:disabled{opacity:.6}.news p{margin:0}.news .note{font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty;padding:0 6px}.news .note a{color:var(--ink)}.news .err{font-size:15px;font-weight:650;color:#ffc2c2;padding:0 6px}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.news.done{padding:16px 20px;text-align:center}.news.done p{font-weight:650;line-height:1.45;overflow-wrap:anywhere}.news.done button{justify-self:center;min-height:40px;padding:0 6px;background:none;color:var(--ink-2);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer .tongues{margin-bottom:6px}.tongues a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}:is([lang=de],[lang=es],[lang=fr],[lang=pt-BR],[lang=id],[lang=en]) h1{font-size:clamp(34px,9.8vw,72px)}[lang=de] h1{font-size:clamp(28px,8.5vw,64px)}
+@media(min-width:820px){.hero .news,.hero .soon{margin:26px clamp(40px,8vw,140px) 40px;align-self:flex-start}.news{padding:0;background:none;border:0;border-radius:0}.news .note{text-shadow:0 1px 10px #070b2a;padding:0}.news.done{text-align:left;padding:18px 22px;border-radius:26px;background:#0b1338db}.news.done button{justify-self:start;padding:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
 <picture><source media="(min-width:820px)" srcset="hero-l.webp"><img src="hero-p.webp" alt="오로라가 뜬 겨울밤, 눈밭 위에 놓인 둥근 푸른 젤리. 한쪽이 손끝에 살짝 눌려 들어가 있다" width="1080" height="1920" fetchpriority="high"></picture>
-<div class="copy"><h1><small lang="en">Soft Minute</small>직접 만지는<br>ASMR</h1><p class="lead">사물 열여섯 가지를 손끝으로 자르고 누르고 두드려요</p><span class="soon">Google Play 출시를 준비하고 있어요</span></div>
+<div class="copy"><h1><small lang="en">Soft Minute</small>직접 만지는<br>힐링 ASMR</h1><p class="lead">사물 열여섯 가지를 손끝으로 자르고 누르고 두드려요</p></div>
+<span class="soon">Google Play 출시를 준비하고 있어요</span>
 </header>
 <main>
 <section class="hear" aria-labelledby="hear"><header><h2 id="hear">눌러서 들어 보세요</h2><p class="sub">앱에서 나는 소리 그대로예요. 누르는 사물마다 소리가 달라요.</p></header>
@@ -82,8 +99,8 @@ footer p{margin:10px auto 0;max-width:44em;text-align:center;font-size:13px;line
 <div><dt>기록</dt><dd>가입이 없어요. 얻은 사물과 설정은 휴대폰에 저장돼요.</dd></div>
 </dl></section>
 </main>
-<footer><nav><a href="privacy.html">개인정보처리방침</a><a href="mailto:contact@studionariz.com?subject=Soft%20Minute">문의</a><a href="https://labs.studionariz.com/">Studio Nariz Labs</a></nav>
-<p>키 소리: Keyboard sounds from Mechvibes (<a href="https://mechvibes.com">mechvibes.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 잘라서 다듬음. kbsim by Thomas Lai (MIT)</p></footer>
+<footer><nav class="tongues" aria-label="언어"><a href="./" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="en/" hreflang="en" lang="en">English</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="es/" hreflang="es" lang="es">Español</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="id/" hreflang="id" lang="id">Indonesia</a></nav><nav><a href="privacy.html">개인정보 안내</a><a href="mailto:contact@studionariz.com?subject=Soft%20Minute">문의</a><a href="https://labs.studionariz.com/">Studio Nariz Labs</a></nav>
+<p>키 소리: Keyboard sounds from Mechvibes (<a href="https://mechvibes.com">mechvibes.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited. kbsim by Thomas Lai (MIT)</p></footer>
 <script>
 {
 let ac;const buf={},raw={},on={},get=k=>raw[k]=raw[k]||fetch('snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete raw[k]});
@@ -94,6 +111,11 @@ for(const b of B)b.addEventListener('click',async()=>{const k=b.dataset.s;b.clas
 // 소리판이 가까워지면 미리 받아 두어 첫 소리가 늦지 않게 한다
 if('IntersectionObserver' in window){const near=new IntersectionObserver(e=>{if(e[0].isIntersecting){near.disconnect();B.forEach(b=>get(b.dataset.s))}},{rootMargin:'600px'});near.observe(document.querySelector('.board'))}
 }
+{ // 출시 알림 신청: 메일 주소만 보내요
+const Q={"news": "https://soft-minute-news.seokks0919.workers.dev/", "lang": "ko", "ok": "신청했어요. 앱이 나오면 {a}로 링크를 보내 드려요", "again": "다른 주소로 신청하기", "bad": "메일 주소를 다시 확인해 주세요", "fail": "지금은 신청이 안 돼요. 잠시 뒤에 다시 눌러 주세요"},f=document.getElementById('news');if(f){let done='';try{done=localStorage.getItem('sm-news')||''}catch{}
+const box=()=>{const d=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');d.className='news done';d.setAttribute('role','status');p.textContent=Q.ok.replace('{a}',done);b.type='button';b.textContent=Q.again;b.onclick=()=>{d.replaceWith(f);f.querySelector('input').focus()};d.append(p,b);f.replaceWith(d)};if(done)box();
+const m=f.email,b=f.querySelector('button'),e=f.querySelector('.err'),bad=t=>{e.textContent=t;e.hidden=false;b.disabled=false};m.oninput=()=>{e.hidden=true};
+f.onsubmit=async v=>{v.preventDefault();const a=m.value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(a)){bad(Q.bad);return m.focus()}e.hidden=true;b.disabled=true;let r=null;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);r=await(await fetch((/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'http://127.0.0.1:8790/':Q.news)+'join',{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({mail:a,lang:Q.lang,at:'site',web:f.web.value})})).json();clearTimeout(t)}catch{}if(!r||!r.ok)return bad(r&&r.why==='mail'?Q.bad:Q.fail);done=a;try{localStorage.setItem('sm-news',a)}catch{}b.disabled=false;box()}}}
 </script>
 </body>
 </html>
